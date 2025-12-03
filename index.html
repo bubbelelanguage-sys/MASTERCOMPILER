@@ -1,0 +1,241 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #ebebec; -webkit-text-stroke: #ebebec; background-color: #141417}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #ebebec; -webkit-text-stroke: #ebebec; background-color: #141417; min-height: 18.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;[Lua Compiler] - MADE BY MASTERNORAC :3&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- Fengari --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://unpkg.com/fengari-web/dist/fengari-web.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- CodeMirror 5 --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/lua/lua.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">body { background: #121212; color: #eee; font-family: sans-serif; margin:0; padding:0; }</span></p>
+<p class="p1"><span class="s1">#top-bar { display:flex; align-items:center; padding:5px; background:#1e1e1e; }</span></p>
+<p class="p1"><span class="s1">#tabs { display: flex; flex:1; }</span></p>
+<p class="p1"><span class="s1">.tab { padding: 5px 10px; background: #333; margin-right:3px; cursor:pointer; color:#eee; display:flex; align-items:center; }</span></p>
+<p class="p1"><span class="s1">.tab.active { background: #555; }</span></p>
+<p class="p1"><span class="s1">.tab input { background: #333; color:#eee; border:none; width:80px; }</span></p>
+<p class="p1"><span class="s1">button { margin-left:5px; }</span></p>
+<p class="p1"><span class="s1">#main { display:flex; flex-direction:column; height: calc(100vh - 50px); padding:5px; box-sizing:border-box; }</span></p>
+<p class="p1"><span class="s1">#editor-container { height: 60%; background:#222; }</span></p>
+<p class="p1"><span class="s1">.CodeMirror { height: 100%; background:#222; color:#eee; }</span></p>
+<p class="p1"><span class="s1">#console { flex:1; background:#555; color:#fff; padding:5px; overflow:auto; border:1px solid #fff; white-space:pre-wrap; margin-top:5px; }</span></p>
+<p class="p1"><span class="s1">#docs { flex:1; background:#111; color:#eee; padding:10px; overflow:auto; display:none; margin-top:5px; }</span></p>
+<p class="p1"><span class="s1">#try-button { margin-top:5px; width:100%; }</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div id="top-bar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="tabs"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button onclick="addTab()"&gt;+ Add Tab&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button onclick="showDocs()"&gt;📘 Lua Functions&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button onclick="runLua()"&gt;▶ Run&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div id="main"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="editor-container"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="console"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="docs"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button id="try-button" onclick="tryFunction()"&gt;Try Selected Function&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">let tabs = [];</span></p>
+<p class="p1"><span class="s1">let currentTab = -1;</span></p>
+<p class="p1"><span class="s1">let selectedFunction = null;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const presetCode = `--[[</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Hey It's me... I'm a LUA dev/masternorac (you can search me up on roblox!) and you could be one too!</span></p>
+<p class="p1"><span class="s1">Check out stuff in the functions tab if you're new... have fun :3</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Heres me yapping btw...</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">sum important things!</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">your most likely using this IN SCHOOL!!! please do not use this to</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">cheat on tests/quizes</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">or any form of harm!</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">I made this website so please do not abuse it for it having a Compiler inbult have fun!</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">- masternorac (hopefully your bestest LUA knowing friend :3) -<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Have a good day/night</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">- MY DISCORD -<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Discord: https://discord.gg/VfkwTfBt3b</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">FYI you can contact me about anything you need!</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">- MY GITHUB -</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">(WILL BE LINKED SOON!)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">--]]</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">print("Hello, World") -- this prints Hello, World in the console and is the most common printed message for any language</span></p>
+<p class="p1"><span class="s1">`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Lua functions list with examples</span></p>
+<p class="p1"><span class="s1">const luaFunctions = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"print(x)", example:`print("Hello, World")`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"type(x)", example:`print(type(123))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"tostring(x)", example:`print(tostring(123))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"tonumber(x)", example:`print(tonumber("123"))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"math.abs(x)", example:`print(math.abs(-10))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"math.random()", example:`print(math.random(1,10))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"table.insert(t,val)", example:`local t={}; table.insert(t,5); print(t[1])`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"table.remove(t,pos)", example:`local t={1,2,3}; table.remove(t,2); print(t[2])`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"pairs(t)", example:`local t={a=1,b=2}; for k,v in pairs(t) do print(k,v) end`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"ipairs(t)", example:`local t={10,20}; for i,v in ipairs(t) do print(i,v) end`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"string.len(s)", example:`print(string.len("Hello"))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"string.upper(s)", example:`print(string.upper("hello"))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"string.lower(s)", example:`print(string.lower("HELLO"))`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"sleep(seconds)", example:`-- Not supported in browser Fengari\n-- Can use JavaScript setTimeout for delays`},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{name:"wait(seconds)", example:`-- Usually in Roblox Lua, not Fengari`},</span></p>
+<p class="p1"><span class="s1">];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Add tab</span></p>
+<p class="p1"><span class="s1">function addTab(name="Tab"){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const editor = CodeMirror(document.getElementById("editor-container"), {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>value: presetCode,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>mode:"lua",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>theme:"dracula",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>lineNumbers:true</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const tabData = { name, editor, code: presetCode };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tabs.push(tabData);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>currentTab = tabs.length - 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderTabs();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>loadTab();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Render tabs</span></p>
+<p class="p1"><span class="s1">function renderTabs(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const tabBar = document.getElementById("tabs");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tabBar.innerHTML="";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tabs.forEach((tab,i)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const div = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.className="tab" + (i===currentTab?" active":"");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const input = document.createElement("input");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>input.value = tab.name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>input.onchange=(e)=&gt;{ tab.name=e.target.value; renderTabs(); };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.appendChild(input);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.onclick=()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>saveTab();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentTab=i;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadTab();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tabBar.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Save tab</span></p>
+<p class="p1"><span class="s1">function saveTab(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(currentTab&gt;=0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tabs[currentTab].code = tabs[currentTab].editor.getValue();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Load tab</span></p>
+<p class="p1"><span class="s1">function loadTab(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tabs.forEach((t,i)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>t.editor.getWrapperElement().style.display = (i===currentTab?"block":"none");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("console").style.display="block";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("docs").style.display="none";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Show docs</span></p>
+<p class="p1"><span class="s1">function showDocs(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>saveTab();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const docs = document.getElementById("docs");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>docs.style.display="block";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>docs.innerHTML="";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>luaFunctions.forEach(func=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const div = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.style.cursor="pointer";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.style.padding="2px 0";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.textContent = func.name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.onclick=()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>selectedFunction=func;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>alert("Selected: "+func.name+"\nPress 'Try' to insert example in editor");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>docs.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Try selected function</span></p>
+<p class="p1"><span class="s1">function tryFunction(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(selectedFunction &amp;&amp; currentTab&gt;=0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const editor = tabs[currentTab].editor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const pos = editor.getCursor();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>editor.replaceRange(selectedFunction.example+"\n", pos);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>alert("Select a function first from the cheatsheet.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Run Lua</span></p>
+<p class="p1"><span class="s1">function runLua(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>saveTab();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const code = tabs[currentTab].editor.getValue();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const consoleBox = document.getElementById("console");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>consoleBox.innerText="";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>fengari.load(`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>local js = require("js")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>_G.print = function(...)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>local t={}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for i=1,select('#', ...) do t[#t+1]=tostring(select(i,...)) end</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>js.global:console_log(table.concat(t,' '))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>end</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`)();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.console_log = function(msg){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>consoleBox.innerText += msg+"\n";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fengari.load(code)();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>consoleBox.innerText += "Error: "+e+"\n";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Initialize first tab</span></p>
+<p class="p1"><span class="s1">addTab("Main");</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
